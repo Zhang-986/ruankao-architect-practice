@@ -1,3 +1,5 @@
+
+
 # 系统架构设计师练题台
 
 这是一个面向软考高级「系统架构设计师」的开源刷题练习站，适合周末碎片化备考、真题练习、错题复盘和阶段性诊断。
@@ -36,7 +38,7 @@ http://127.0.0.1:4173
 1. 把 `ruankao_practice_app/` 目录作为一个仓库上传到 GitHub。
 2. 进入仓库 Settings -> Pages。
 3. Source 选择 `Deploy from a branch`。
-4. Branch 选择 `main`，目录选择 `/root`。
+4. Branch 选择 `main`，目录选择 `/(root)`。
 5. 等部署完成后访问 GitHub Pages 地址。
 
 ## 使用方式
