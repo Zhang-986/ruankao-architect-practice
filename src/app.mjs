@@ -25,6 +25,7 @@ import {
   importProgress,
   toggleBookmark,
 } from "./db.mjs";
+import { renderQuestionImages } from "./images.mjs";
 
 const state = {
   bank: null,
@@ -248,7 +249,7 @@ function renderPractice() {
     ${bookmarked ? `<span class="bookmark-chip">已收藏</span>` : ""}
     ${display.analysisKind !== "available" ? `<span class="meta-warn">${display.analysisKind === "source-only" ? "PDF抽取题" : "解析待补"}</span>` : ""}
   `;
-  $("questionStem").innerHTML = renderRichText(display.stem);
+  $("questionStem").innerHTML = renderRichText(display.stem) + renderQuestionImages(display);
   $("optionList").innerHTML = ["A", "B", "C", "D"].map((key) => {
     const classes = ["option"];
     if (shouldReveal) classes.push("locked");
@@ -457,6 +458,7 @@ function renderCases() {
       <div class="question-meta">${escapeHtml(item.term)} · ${moduleLabel(item.module)}</div>
       <h4>${escapeHtml(item.title)}</h4>
       <p>${escapeHtml(item.description || "暂无题干描述")}</p>
+      ${renderQuestionImages(item)}
       <details>
         <summary>查看问题与参考答案</summary>
         ${(item.subQuestions || []).map((sub) => `<h5>${escapeHtml(sub.question_label)}</h5><p>${escapeHtml(sub.prompt || "")}</p><p class="analysis">${escapeHtml(sub.reference_answer || "暂无参考答案")}</p>`).join("")}

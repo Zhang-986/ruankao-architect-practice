@@ -8,6 +8,14 @@ const appRoot = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(appRoot, "..");
 const sourceRoot = path.join(repoRoot, "ruankao_architect_bank", "bank");
 const dataDir = path.join(appRoot, "data");
+const imageManifest = JSON.parse(readFileSync(path.join(dataDir, "question-images.json"), "utf8"));
+
+function questionMedia(item) {
+  const images = imageManifest.figures.filter((figure) => figure.questionIds.includes(item.id))
+    .map((figure) => ({ src: figure.src, alt: `${item.term}原题配图` }));
+  const imageNote = imageManifest.missing[item.id];
+  return { ...(images.length ? { images } : {}), ...(imageNote ? { imageNote } : {}) };
+}
 
 function readJsonl(file) {
   const text = readFileSync(file, "utf8").trim();
@@ -29,6 +37,7 @@ function pickChoice(question) {
     answer: question.answer,
     analysis: question.analysis,
     sourceFile: question.source_file,
+    ...questionMedia(question),
   };
 }
 
@@ -43,6 +52,7 @@ function pickCase(item) {
     description: item.description,
     subQuestions: item.sub_questions,
     sourceFile: item.source_file,
+    ...questionMedia(item),
   };
 }
 

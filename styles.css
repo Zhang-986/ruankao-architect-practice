@@ -538,6 +538,33 @@ input {
   font-size: 13px;
 }
 
+.question-figure {
+  margin: 16px 0;
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.question-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: white;
+}
+
+.question-figure a:focus-visible {
+  outline: 2px solid var(--blue);
+}
+
+.image-note {
+  padding: 10px;
+  border: 1px solid #e5c57a;
+  background: #fff9e8;
+  color: #705216;
+  font-size: 14px;
+  font-weight: normal;
+}
+
 .question-meta span,
 .meta-warn {
   display: inline-flex;
