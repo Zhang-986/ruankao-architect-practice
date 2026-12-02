@@ -17,5 +17,12 @@ The bundled question data is derived from public study materials and the
 - Upstream note: CC BY-SA 4.0; real exam questions belong to their original
   right holders and are provided for personal study and exchange only.
 
+Restored question figures are cropped from the original exam PDFs in
+`https://github.com/xiaomabenten/system_architect`. The exact source commit,
+PDF paths, page numbers, crop coordinates and question mappings are recorded
+in `data/question-images.json`. Original markings are retained. These exam
+figures remain subject to their original right holders; the code's MIT
+license does not relicense them.
+
 If you believe any content should be removed or attributed differently, please
 open an issue with the source file, term, and question number.
